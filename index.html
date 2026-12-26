@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Brand — Everyday clothing</title>
+<meta name="claude:search" content="A clothing brand storefront page with a product collection, a simple shopping bag, a brand story and contact details. Indigo, chalk and marigold design with placeholder names and prices.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--ink:#17204a;--card:#fff;--dye:#27358f;--sun:#f2b21b;--soft:#dde1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10142b;--ink:#e8eaf6;--card:#1a2040;--soft:#272e55}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10142b;--ink:#e8eaf6;--card:#1a2040;--soft:#272e55}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+a{color:inherit}
+nav,section,footer{padding:1.25rem max(1.25rem,calc((100% - 68rem)/2))}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+.logo{font-size:1.4rem;font-weight:800;margin-right:auto}
+.hero{background:#27358f;color:#fff;padding-top:5rem;padding-bottom:5rem;border-bottom:.6rem dashed var(--sun)}
+h1{font-size:clamp(2.8rem,9vw,6.5rem);max-width:11ch;margin-bottom:1.25rem}
+.hero p{max-width:34rem;margin-bottom:2rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:#f2b21b;color:#17204a;padding:.75rem 1.4rem;font:600 1rem "Instrument Sans",system-ui,sans-serif;text-decoration:none}
+h2{font-size:2.2rem;margin:2.5rem 0 1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem}
+article{background:var(--card);padding:1rem}
+.art{background:var(--soft);display:grid;place-items:center;height:15rem;margin-bottom:1rem}
+.art i{width:9rem;height:11rem;background:var(--c)}
+.tee{clip-path:polygon(30% 0,40% 8%,60% 8%,70% 0,100% 18%,88% 38%,76% 32%,76% 100%,24% 100%,24% 32%,12% 38%,0 18%)}
+.pant{clip-path:polygon(20% 0,80% 0,88% 100%,58% 100%,50% 30%,42% 100%,12% 100%)}
+.dress{clip-path:polygon(32% 0,42% 10%,58% 10%,68% 0,66% 36%,92% 100%,8% 100%,34% 36%)}
+article p{margin:.25rem 0 .75rem}
+.about{max-width:100%}.about p{max-width:38rem}
+footer{margin-top:3rem;border-top:2px solid var(--soft);padding-bottom:2.5rem}
+:focus-visible{outline:3px solid #f2b21b;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">Your Brand</span>
+  <a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <span aria-live="polite">Bag (<b id="count">0</b>) <b id="total"></b></span>
+</nav>
+<section class="hero">
+  <h1>Clothes you’ll reach for daily</h1>
+  <p>Easy fits and soft fabrics, designed to be worn, washed and worn again.</p>
+  <a class="btn" href="#shop">Shop the collection</a>
+</section>
+<section id="shop">
+  <h2>The collection</h2>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="about" class="about">
+  <h2>Our story</h2>
+  <p>Tell customers who you are: why you started, where your clothes are made and what makes your fabric or fit different.</p>
+</section>
+<footer id="contact">
+  <h2>Say hello</h2>
+  <p>Email: <a href="mailto:hello@yourbrand.com">hello@yourbrand.com</a><br>Instagram: @yourbrand</p>
+</footer>
+<script>
+// Edit your products here: name, price, description, shape (tee, pant, dress), color
+const products=[
+ ["Everyday tee",799,"Relaxed cotton jersey.","tee","#27358f"],
+ ["Wide-leg trouser",1699,"High waist, easy drape.","pant","#6b7a4f"],
+ ["Flow dress",2199,"Light and breezy, below the knee.","dress","#b8456b"],
+ ["Weekend tee",899,"Heavier knit, boxy cut.","tee","#e09a12"]
+];
+let n=0,sum=0;
+for(const [name,price,text,shape,color] of products){
+  const a=document.createElement("article");
+  a.innerHTML=`<div class="art"><i class="${shape}" style="--c:${color}"></i></div><h3>${name}</h3><p>${text}<br><b>₹${price.toLocaleString("en-IN")}</b></p><button class="btn">Add to bag</button>`;
+  a.querySelector("button").onclick=()=>{
+    n++;sum+=price;
+    document.getElementById("count").textContent=n;
+    document.getElementById("total").textContent="₹"+sum.toLocaleString("en-IN");
+  };
+  document.getElementById("grid").append(a);
+}
+</script>
+</body>
+</html>
